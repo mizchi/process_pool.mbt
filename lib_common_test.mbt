@@ -24,7 +24,7 @@ async test "ProcessPool handles timeout" {
 
 ///|
 async test "ProcessPool callback is called" {
-  let count = @ref.new(0)
+  let count = Ref(0)
   let pool = @process_pool.ProcessPool::new(max_workers=2, on_complete=fn(
     _result,
   ) {
@@ -42,7 +42,7 @@ async test "ProcessPool callback is called" {
 ///|
 async test "ProcessPool map works" {
   let pool = @process_pool.ProcessPool::new(max_workers=2)
-  let items : Array[Int] = [1, 2, 3]
+  let items : Array[Int32] = [1, 2, 3]
   let results = pool.map(items, fn(n) {
     @process_pool.job("echo", [n.to_string()])
   })
@@ -56,7 +56,7 @@ async test "ProcessPool map works" {
 async test "ProcessPool run_all_checked raises on failure" {
   let pool = @process_pool.ProcessPool::new(max_workers=1)
   let jobs = [@process_pool.job("false", [])]
-  let raised = @ref.new(false)
+  let raised = Ref(false)
   ignore(pool.run_all_checked(jobs)) catch {
     @process_pool.JobError::ProcessFailed(_) => raised.val = true
     _ => ()
@@ -101,7 +101,7 @@ async test "empty job list returns empty results" {
 async test "run_all_checked raises on timeout" {
   let pool = @process_pool.ProcessPool::new(max_workers=1)
   let jobs = [@process_pool.job("sleep", ["10"], timeout=50)]
-  let raised = @ref.new(false)
+  let raised = Ref(false)
   ignore(pool.run_all_checked(jobs)) catch {
     @process_pool.JobError::ProcessTimedOut(_) => raised.val = true
     _ => ()
@@ -186,7 +186,7 @@ async test "run_all_checked raises on first failure" {
     @process_pool.job("false", []), // Should fail here
     @process_pool.job("echo", ["after"]),
   ]
-  let error_job_cmd = @ref.new("")
+  let error_job_cmd = Ref("")
   ignore(pool.run_all_checked(jobs)) catch {
     @process_pool.JobError::ProcessFailed(job~, ..) =>
       error_job_cmd.val = job.cmd
@@ -199,7 +199,7 @@ async test "run_all_checked raises on first failure" {
 async test "JobError contains correct exit_code" {
   let pool = @process_pool.ProcessPool::new(max_workers=1)
   let jobs = [@process_pool.job("sh", ["-c", "exit 42"])]
-  let captured_code = @ref.new(0)
+  let captured_code = Ref(0)
   ignore(pool.run_all_checked(jobs)) catch {
     @process_pool.JobError::ProcessFailed(exit_code~, ..) =>
       captured_code.val = exit_code
@@ -214,8 +214,8 @@ async test "JobError contains stdout and stderr" {
   let jobs = [
     @process_pool.job("sh", ["-c", "echo output && echo error >&2 && exit 1"]),
   ]
-  let captured_stdout = @ref.new("")
-  let captured_stderr = @ref.new("")
+  let captured_stdout = Ref("")
+  let captured_stderr = Ref("")
   ignore(pool.run_all_checked(jobs)) catch {
     @process_pool.JobError::ProcessFailed(stdout~, stderr~, ..) => {
       captured_stdout.val = stdout

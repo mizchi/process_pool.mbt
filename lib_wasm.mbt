@@ -4,14 +4,14 @@
 ///|
 /// Process pool (not implemented)
 pub struct ProcessPool {
-  max_workers : Int
+  max_workers : Int32
   on_complete : OnJobComplete?
 }
 
 ///|
 /// Create a process pool
 pub fn ProcessPool::new(
-  max_workers? : Int = 4,
+  max_workers~ : Int32 = 4,
   on_complete? : OnJobComplete,
 ) -> ProcessPool {
   ProcessPool::{ max_workers, on_complete, }

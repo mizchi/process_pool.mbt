@@ -5,7 +5,7 @@
 ///|
 /// Spawn result from JS
 priv struct SpawnResult {
-  exit_code : Int
+  exit_code : Int32
   stdout : String
   stderr : String
 }
@@ -20,7 +20,7 @@ extern "js" fn spawn_and_collect(
   cmd : String,
   args : FixedArray[String],
   cwd : String?,
-  timeout : Int?,
+  timeout : Int32?,
 ) -> JsPromise[SpawnResult] =
   #| async (cmd, args, cwd, timeout) => {
   #|   const { spawn } = await import('node:child_process');
@@ -74,13 +74,13 @@ extern "js" fn spawn_and_collect(
 ///|
 /// Simple semaphore for concurrency control
 struct JsSemaphore {
-  max : Int
-  mut current : Int
+  max : Int32
+  mut current : Int32
   waiters : Array[() -> Unit]
 }
 
 ///|
-fn JsSemaphore::new(max : Int) -> JsSemaphore {
+fn JsSemaphore::new(max : Int32) -> JsSemaphore {
   JsSemaphore::{ max, current: 0, waiters: [], }
 }
 
@@ -119,7 +119,7 @@ fn JsSemaphore::release(self : JsSemaphore) -> Unit {
 ///|
 /// Process pool
 pub struct ProcessPool {
-  max_workers : Int
+  max_workers : Int32
   semaphore : JsSemaphore
   on_complete : OnJobComplete?
 }
@@ -127,7 +127,7 @@ pub struct ProcessPool {
 ///|
 /// Create a process pool
 pub fn ProcessPool::new(
-  max_workers? : Int = 4,
+  max_workers~ : Int32 = 4,
   on_complete? : OnJobComplete,
 ) -> ProcessPool {
   ProcessPool::{

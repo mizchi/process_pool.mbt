@@ -18,7 +18,7 @@ async fn main {
 
   // Benchmark with different worker counts
   let worker_counts = [1, 2, 4, 8]
-  let results : Array[(Int, Int64)] = []
+  let results : Array[(Int32, Int64)] = []
 
   for workers in worker_counts {
     let actual_workers = if workers > files.length() {
@@ -102,7 +102,7 @@ fn format_speedup(x : Double) -> String {
 }
 
 ///|
-fn find_substring(haystack : String, needle : String) -> Int {
+fn find_substring(haystack : String, needle : String) -> Int32 {
   let h_chars = haystack.to_array()
   let n_chars = needle.to_array()
   let h_len = h_chars.length()
@@ -126,7 +126,7 @@ fn find_substring(haystack : String, needle : String) -> Int {
 }
 
 ///|
-fn find_char(s : String, c : Char) -> Int {
+fn find_char(s : String, c : Char) -> Int32 {
   let chars = s.to_array()
   for i = 0; i < chars.length(); i = i + 1 {
     if chars[i] == c {
@@ -137,7 +137,7 @@ fn find_char(s : String, c : Char) -> Int {
 }
 
 ///|
-fn parse_int_simple(s : String) -> Int {
+fn parse_int_simple(s : String) -> Int32 {
   let chars = s.to_array()
   let mut result = 0
   for c in chars {

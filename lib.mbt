@@ -25,14 +25,14 @@ pub struct Job {
   cmd : String
   args : Array[String]
   cwd : String?
-  timeout : Int? // Timeout in milliseconds
+  timeout : Int32? // Timeout in milliseconds
 }
 
 ///|
 /// Job execution result
 pub struct JobResult {
   job : Job
-  exit_code : Int
+  exit_code : Int32
   stdout : String
   stderr : String
   timed_out : Bool // Whether the job timed out
@@ -43,15 +43,15 @@ pub struct JobResult {
 pub suberror JobError {
   ProcessFailed(
     job~ : Job,
-    exit_code~ : Int,
+    exit_code~ : Int32,
     stdout~ : String,
-    stderr~ : String
+    stderr~ : String,
   )
   ProcessTimedOut(
     job~ : Job,
-    timeout~ : Int,
+    timeout~ : Int32,
     stdout~ : String,
-    stderr~ : String
+    stderr~ : String,
   )
 }
 
@@ -78,7 +78,7 @@ pub fn job(
   cmd : String,
   args : Array[String],
   cwd? : String,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Job {
   Job::{ cmd, args, cwd, timeout, }
 }

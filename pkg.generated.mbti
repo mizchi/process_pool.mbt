@@ -6,14 +6,14 @@ import {
 }
 
 // Values
-pub fn job(String, Array[String], cwd? : String, timeout? : Int) -> Job
+pub fn job(String, Array[String], cwd? : String, timeout? : Int32) -> Job
 
 pub fn now() -> Int64
 
 // Errors
 pub suberror JobError {
-  ProcessFailed(job~ : Job, exit_code~ : Int, stdout~ : String, stderr~ : String)
-  ProcessTimedOut(job~ : Job, timeout~ : Int, stdout~ : String, stderr~ : String)
+  ProcessFailed(job~ : Job, exit_code~ : Int32, stdout~ : String, stderr~ : String)
+  ProcessTimedOut(job~ : Job, timeout~ : Int32, stdout~ : String, stderr~ : String)
 }
 
 // Types and methods
@@ -21,12 +21,12 @@ pub struct Job {
   cmd : String
   args : Array[String]
   cwd : String?
-  timeout : Int?
+  timeout : Int32?
 }
 
 pub struct JobResult {
   job : Job
-  exit_code : Int
+  exit_code : Int32
   stdout : String
   stderr : String
   timed_out : Bool
@@ -37,12 +37,12 @@ pub(all) struct OnJobComplete((JobResult) -> Unit)
 pub fn OnJobComplete::inner(Self) -> (JobResult) -> Unit
 
 pub struct ProcessPool {
-  max_workers : Int
+  max_workers : Int32
   semaphore : @semaphore.Semaphore
   on_complete : OnJobComplete?
 }
 pub async fn[T] ProcessPool::map(Self, Array[T], (T) -> Job) -> Array[JobResult]
-pub fn ProcessPool::new(max_workers? : Int, on_complete? : OnJobComplete) -> Self
+pub fn ProcessPool::new(max_workers? : Int32, on_complete? : OnJobComplete) -> Self
 pub async fn ProcessPool::run_all(Self, Array[Job]) -> Array[JobResult]
 pub async fn ProcessPool::run_all_checked(Self, Array[Job]) -> Array[JobResult]
 

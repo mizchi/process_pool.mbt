@@ -3,7 +3,7 @@
 ///|
 /// Process pool
 pub struct ProcessPool {
-  max_workers : Int
+  max_workers : Int32
   semaphore : @async.Semaphore
   on_complete : OnJobComplete? // Callback on job completion
 }
@@ -15,7 +15,7 @@ pub struct ProcessPool {
 /// - `max_workers`: Maximum number of concurrent processes (default: 4)
 /// - `on_complete`: Callback invoked on job completion (optional)
 pub fn ProcessPool::new(
-  max_workers? : Int = 4,
+  max_workers~ : Int32 = 4,
   on_complete? : OnJobComplete,
 ) -> ProcessPool {
   ProcessPool::{
