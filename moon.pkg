@@ -1,5 +1,4 @@
 import {
-  "moonbitlang/core/ref",
   "moonbitlang/async",
   "moonbitlang/async/process",
   "moonbitlang/async/js_async",
